@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOREPLAY | The Prelude</title>
+    <style>
+        /* --- GRUNDINSTÄLLNINGAR --- */
+        :root {
+            --bg-color: #050505;
+            --text-color: #e6e6e6;
+            --dim-color: #555555;
+            --accent-color: #ff3333;
+            --grid-line: 1px solid #222;
+            --font-mono: 'Courier New', Courier, monospace;
+            --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-display);
+            font-size: 14px;
+            line-height: 1.4;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- BRUS-EFFEKT (Noise) --- */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.05;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="1"/%3E%3C/svg%3E');
+        }
+
+        /* --- TYPOGRAFI --- */
+        .mono { font-family: var(--font-mono); letter-spacing: -0.5px; }
+        .uppercase { text-transform: uppercase; }
+        .dim { color: var(--dim-color); }
+        
+        a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
+        a:hover { border-bottom: 1px solid var(--text-color); }
+
+        /* --- LAYOUT --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            width: 100%;
+            border-bottom: var(--grid-line);
+        }
+
+        @media (min-width: 768px) {
+            .grid-container { grid-template-columns: 30% 70%; }
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            mix-blend-mode: difference;
+            z-index: 100;
+            font-size: 12px;
+        }
+
+        /* --- SEKTIONER --- */
+        section {
+            border-bottom: var(--grid-line);
+            padding: 60px 20px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .label {
+            font-size: 10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- HERO (STARTSIDAN) --- */
+        .hero {
+            min-height: 100vh;
+            justify-content: flex-end;
+            padding-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: clamp(3rem, 15vw, 12rem);
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            font-weight: 400;
+            margin-left: -5px;
+        }
+
+        .hero-meta {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            max-width: 400px;
+        }
+
+        /* --- TEXTINNEHÅLL --- */
+        .content-block { padding: 0; }
+        @media (min-width: 768px) {
+            .content-block { padding: 0 40px; border-left: var(--grid-line); }
+        }
+
+        h2 { font-size: 2rem; margin-bottom: 30px; font-weight: 400; }
+        p { max-width: 500px; font-size: 1.1rem; margin-bottom: 20px; }
+
+        /* --- MUSIKLISTA --- */
+        .tracklist { list-style: none; margin-top: 40px; }
+        .tracklist li {
+            border-top: 1px solid #222;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .tracklist li:last-child { border-bottom: 1px solid #222; }
+
+        /* --- FORMULÄR --- */
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            color: var(--text-color);
+            padding: 15px 0;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            outline: none;
+            transition: 0.3s;
+            border-radius: 0;
+        }
+        
+        input:focus { border-bottom: 1px solid var(--text-color); }
+        input::placeholder { color: #333; }
+
+        button {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            padding: 20px 40px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: var(--text-color); color: var(--bg-color); }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            border-top: var(--grid-line);
+        }
+
+        /* --- ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+
+    <header class="mono uppercase">
+        <div>Foreplay &copy;2025</div>
+        <div id="clock">00:00:00</div>
+        <div>Stockholm [Archived]</div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero reveal">
+            <span class="label mono dim">/// 001_PRELUDE</span>
+            <h1>FORE<br>PLAY.</h1>
+            
+            <div class="hero-meta mono">
+                <div>
+                    <span class="dim">STATUS:</span><br>
+                    ACCEPTING REQUESTS
+                </div>
+                <div>
+                    <span class="dim">FREQ:</span><br>
+                    HIGH FIDELITY
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPT -->
+        <div class="grid-container">
+            <div class="reveal" style="padding: 60px 20px;">
+                <span class="label mono dim">THE GAP</span>
+            </div>
+            <div class="content-block reveal" style="padding-top: 60px; padding-bottom: 60px;">
+                <h2>We exist in the build-up.</h2>
+                <p>
+                    Most nights fail before 1 AM. The dinner is too stiff; the club is too loud. 
+                    Foreplay is a curator’s approach to the pre-game.
+                </p>
+                <p>
+                    No requests. No tables. Just the right density of people and sound.
+                    Strictly analog vibes for a digital generation.
+                </p>
+            </div>
+        </div>
+
+        <!-- SOUND -->
+        <div class="grid-container">
+            <div class="reveal" style="padding: 60px 20px;">
+                <span class="label mono dim">SONIC IDENTITY</span>
+            </div>
+            <div class="content-block reveal" style="padding-top: 60px; padding-bottom: 60px;">
+                <p class="mono dim">SELECTORS, NOT JUKEBOXES.</p>
+                <ul class="tracklist mono uppercase">
+                    <li>
+                        <span>Current Mood</span>
+                        <span>Dub Techno / Leftfield</span>
+                    </li>
+                    <li>
+                        <span>Reference 01</span>
+                        <span>Keinemusik (Berlin)</span>
+                    </li>
+                    <li>
+                        <span>Reference 02</span>
+                        <span>Studio Barnhus (Sthlm)</span>
+                    </li>
+                    <li>
+                        <span>Reference 03</span>
+                        <span>Giegling (Weimar)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <section class="reveal" style="align-items: center; border-bottom: none;">
+            <div style="max-width: 500px; width: 100%;">
+                <span class="label mono dim">REQUEST ACCESS</span>
+                <form id="accessForm">
+                    <input type="text" placeholder="NAME / ALIAS" required>
+                    <input type="email" placeholder="EMAIL" required>
+                    <input type="text" placeholder="INSTAGRAM (FOR CURATION)" required>
+                    <input type="text" placeholder="LAST TRACK THAT MOVED YOU?" required style="border-bottom: 1px solid var(--accent-color);">
+                    
+                    <div style="text-align: right; margin-top: 40px;">
+                        <button type="submit">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mono uppercase">
+        <div>
+            <a href="#">Instagram</a> / <a href="#">RA</a>
+        </div>
+        <div class="dim">EST. 2025</div>
+    </footer>
+
+    <script>
+        // Klocka
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('sv-SE', { hour12: false });
+            document.getElementById('clock').innerText = timeString + " CET";
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Animation vid scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Formulär-knapp (Demo)
+        document.getElementById('accessForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "REQUEST RECEIVED.";
+            btn.style.background = "#fff";
+            btn.style.color = "#000";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "transparent";
+                btn.style.color = "#e6e6e6";
+                this.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
